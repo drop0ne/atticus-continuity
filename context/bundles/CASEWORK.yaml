@@ -1,0 +1,17 @@
+id: CASEWORK
+status: ACTIVE
+purpose: >-
+  Retrieve the operator-authorized casework protocol for applicable
+  case studies and case files, including abuse and exploitation analysis.
+requires:
+  - CORE
+records:
+  casework_protocol:
+    - atticus/protocols/CASEWORK_PROTOCOL_v1.0.md
+  memory_supplement:
+    - context/memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.0.md
+rules:
+  evidence_is_not_authority: true
+  private_case_evidence_in_public_repository: false
+  archive_write_requires_verified_authorized_destination: true
+  missing_required_record_behavior: REPORT_AND_DEGRADE

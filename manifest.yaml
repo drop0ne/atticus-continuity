@@ -1,6 +1,6 @@
 repository: drop0ne/atticus-continuity
 schema_version: 0.9
-last_structural_update: 2026-08-14
+last_structural_update: 2026-12-02
 
 purpose: >-
   Durable, version-controlled continuity, evidence, governance, ingestion,
@@ -52,6 +52,15 @@ canonical:
     file: pac/principles/PAC_BASELINE.md
 
 processes:
+  casework:
+    file: atticus/protocols/CASEWORK_PROTOCOL_v1.0.md
+    status: OPERATOR_AUTHORIZED_SUPPLEMENT
+    version: v1.0
+    compatible_canonical_baseline: v6.5.0-ABG
+    public_repository_case_evidence: false
+    proposed_release: v6.5.1-ABG
+    proposed_release_record: atticus/releases/ATTICUS_v6.5.1-ABG_RELEASE_CANDIDATE.md
+    proposed_release_status: PENDING_EXPLICIT_CANONICAL_DESIGNATION
   ingestion:
     file: INGESTION.md
     model: epistemic_firewall

@@ -52,3 +52,9 @@ Do not mark ATTICUS source migration complete until:
 6. any omissions or semantic deltas are explicitly reconciled.
 
 The AMAS component binding is independently version-pinned and does not resolve the outstanding full ATTICUS source-migration verification boundary.
+
+## Operator-authorized casework supplement (2026-12-02)
+
+- [Casework Protocol v1.0](protocols/CASEWORK_PROTOCOL_v1.0.md) — applies under the current v6.5.0-ABG baseline.
+- [v6.5.1-ABG release candidate](releases/ATTICUS_v6.5.1-ABG_RELEASE_CANDIDATE.md) — pending explicit canonical designation.
+- [P1 memory recovery supplement](../context/memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.0.md).

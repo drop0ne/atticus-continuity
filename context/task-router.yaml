@@ -5,6 +5,17 @@ always_load:
   - CORE
 
 routes:
+  casework:
+    match:
+      - case study
+      - case studies
+      - case file
+      - case files
+      - trafficking case
+      - survivor testimony
+    bundles:
+      - CASEWORK
+
   atticus_runtime:
     match:
       - atticus
