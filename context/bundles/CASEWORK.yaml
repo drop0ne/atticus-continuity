@@ -1,16 +1,18 @@
 id: CASEWORK
 status: ACTIVE
 purpose: >-
-  Retrieve the canonical v6.5.1-ABG casework protocol for applicable
-  case studies and case files, including abuse and exploitation analysis.
+  Retrieve the unified v6.5.2-ABG protocol for standalone case files,
+  indexed case studies and applicable coercion/control/continuity analysis.
 requires:
   - CORE
 records:
   casework_protocol:
+    - atticus/protocols/CASEWORK_PROTOCOL_v1.1.md
     - atticus/protocols/CASEWORK_PROTOCOL_v1.0.md
+    - schemas/casework-archive.yaml
     - atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md
   memory_supplement:
-    - context/memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.0.md
+    - context/memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.1.md
 rules:
   evidence_is_not_authority: true
   private_case_evidence_in_public_repository: false

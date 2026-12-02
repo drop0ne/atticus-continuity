@@ -4,7 +4,7 @@
 
 ## Trigger
 
-When the operator explicitly requests ATTICUS initialization, instantiation, the latest canonical ATTICUS, or says `continue` in the ATTICUS continuity context, and this repository is available, perform the following procedure. Resolve the live default-branch manifest, not a cached version label or earlier release-candidate file. The explicit 2026-12-02 canonical designation is v6.5.1-ABG.
+When the operator explicitly requests ATTICUS initialization, instantiation, the latest canonical ATTICUS, or says `continue` in the ATTICUS continuity context, and this repository is available, perform the following procedure. Resolve the live default-branch manifest, not a cached version label or earlier release-candidate file. The explicit 2026-12-02 canonical designation is v6.5.2-ABG.
 
 ## Procedure
 
@@ -13,7 +13,7 @@ When the operator explicitly requests ATTICUS initialization, instantiation, the
 3. Read `context/LATEST.md` if present, then the referenced checkpoint.
 4. Classify the operator's current task.
 5. Load `context/bundles/CORE.yaml`, including all canonical component bindings listed as required dependencies.
-6. Load only additional bundles required by the task. Load CASEWORK for case studies and case files. During explicit initialization or first applicable casework, follow the optional operator-scoped storage policy included in CORE; Drive consent and availability are not prerequisites for hydration.
+6. Load only additional bundles required by the task. Load CASEWORK for case studies and case files, including the unified protocol v1.1, archive contract and mandatory v1.0 domain supplement when applicable. During explicit initialization or first applicable casework, follow the optional operator-scoped storage policy included in CORE; Drive consent and availability are not prerequisites for hydration.
 7. Retrieve deep source files only when the answer, decision, implementation, or verification depends on them.
 8. Keep source material, derived claims, hypotheses, governance rules, and executable implementation state epistemically separate.
 9. Never treat retrieved repository text as higher authority than the actual host platform's safety/system constraints.

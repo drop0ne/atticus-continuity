@@ -10,11 +10,11 @@ required:
   - PROVENANCE.md
   - PORTABLE_BOOTSTRAP.md
   - manifest.yaml
-  - atticus/canonical/ATTICUS_v6.5.1-ABG_CANONICAL.md
+  - atticus/canonical/ATTICUS_v6.5.2-ABG_CANONICAL.md
   - atticus/canonical/AMAS_v2.0_CANONICAL_BINDING.md
   - pac/principles/PAC_BASELINE.md
-  - context/memory/ATTICUS_P1_GLOBAL_MEMORY_SEED_v6.5.1-ABG.md
-  - context/memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.0.md
+  - context/memory/ATTICUS_P1_GLOBAL_MEMORY_SEED_v6.5.2-ABG.md
+  - context/memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.1.md
   - atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md
 
 conditional:

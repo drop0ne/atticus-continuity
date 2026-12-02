@@ -2,7 +2,7 @@
 
 **Public, version-controlled continuity and research repository for ATTICUS/PAC.**
 
-**Current canonical release: [ATTICUS v6.5.1-ABG](atticus/canonical/ATTICUS_v6.5.1-ABG_CANONICAL.md)** — explicitly designated 2026-12-02. Start with [PORTABLE_BOOTSTRAP.md](PORTABLE_BOOTSTRAP.md) and [manifest.yaml](manifest.yaml); do not hydrate a superseded release by default. [Casework protocol](atticus/protocols/CASEWORK_PROTOCOL_v1.0.md) and [optional private storage policy](atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md) are canonical procedural additions. No operator-private data or case evidence belongs in this public repository.
+**Current canonical release: [ATTICUS v6.5.2-ABG](atticus/canonical/ATTICUS_v6.5.2-ABG_CANONICAL.md)** — explicitly designated 2026-12-02. Start with [PORTABLE_BOOTSTRAP.md](PORTABLE_BOOTSTRAP.md) and [manifest.yaml](manifest.yaml); do not hydrate a superseded release by default. [Unified Casework Protocol v1.1](atticus/protocols/CASEWORK_PROTOCOL_v1.1.md) and [inherited coercion supplement v1.0](atticus/protocols/CASEWORK_PROTOCOL_v1.0.md) and [optional private storage policy](atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md) are canonical procedural additions. No operator-private data or case evidence belongs in this public repository.
 
 ## Purpose
 

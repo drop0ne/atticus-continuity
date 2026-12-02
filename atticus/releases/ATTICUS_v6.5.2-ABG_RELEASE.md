@@ -1,0 +1,3 @@
+# ATTICUS v6.5.2-ABG — Unified Casework Architecture
+
+Status: CANONICAL; explicit operator authorization, 2026-12-02. Supersedes v6.5.1-ABG. Compatible procedural patch. See ../canonical/ATTICUS_v6.5.2-ABG_CANONICAL.md and ../protocols/CASEWORK_PROTOCOL_v1.1.md. Restores CCFP and case-study structure while retaining complete v1.0 coercion supplement and storage v1.0. No changes to W1–W7, W7, ABG, Behavior Kernel, SAFEGUARD, AMAS pin or inherited full-stack bytes. Old releases retained; select via active manifest. Repository consistency does not establish executable conformance or account-global memory installation.

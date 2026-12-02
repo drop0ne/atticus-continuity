@@ -18,7 +18,7 @@ bootstrap:
     - PROVENANCE.md
     - INGESTION.md
     - knowledge/research/source-quality.md
-    - atticus/canonical/ATTICUS_v6.5.1-ABG_CANONICAL.md
+    - atticus/canonical/ATTICUS_v6.5.2-ABG_CANONICAL.md
     - atticus/canonical/AMAS_v2.0_CANONICAL_BINDING.md
     - pac/principles/PAC_BASELINE.md
     - knowledge/threat-models/index.md
@@ -31,8 +31,8 @@ bootstrap:
 
 canonical:
   atticus:
-    version: v6.5.1-ABG
-    file: atticus/canonical/ATTICUS_v6.5.1-ABG_CANONICAL.md
+    version: v6.5.2-ABG
+    file: atticus/canonical/ATTICUS_v6.5.2-ABG_CANONICAL.md
     designation_date: 2026-12-02
     inherited_full_stack_release: v6.5.0-ABG
     full_stack_source: atticus/source/ATTICUS_v6_5_0_ABG_FULL_STACK.md
@@ -55,10 +55,13 @@ canonical:
 
 processes:
   casework:
-    file: atticus/protocols/CASEWORK_PROTOCOL_v1.0.md
+    file: atticus/protocols/CASEWORK_PROTOCOL_v1.1.md
     status: CANONICAL_PROTOCOL
-    version: v1.0
-    canonical_baseline: v6.5.1-ABG
+    version: v1.1
+    canonical_baseline: v6.5.2-ABG
+    domain_supplement: atticus/protocols/CASEWORK_PROTOCOL_v1.0.md
+    archive_contract: schemas/casework-archive.yaml
+    acceptance_spec: context/provider-adapters/CASEWORK_ACCEPTANCE_v1.1.md
     public_repository_case_evidence: false
     storage_policy: atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md
     storage_default: OPTIONAL_OPERATOR_OPT_IN
@@ -77,6 +80,7 @@ processes:
     result_schema: schemas/experiment-result.md
 
 schemas:
+  casework_archive: schemas/casework-archive.yaml
   knowledge_record: schemas/knowledge-record.md
   invariant_record: schemas/invariant-record.md
   source_record: schemas/source-record.md

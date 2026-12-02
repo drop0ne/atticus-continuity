@@ -11,6 +11,14 @@ routes:
       - case studies
       - case file
       - case files
+      - casework
+      - ccfp
+      - case open
+      - case append
+      - case close
+      - case verify
+      - promote to a case study
+      - seal into memory cell
       - trafficking case
       - survivor testimony
     bundles:
