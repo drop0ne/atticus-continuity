@@ -1,0 +1,65 @@
+schema_id: ATTICUS-CASEWORK-CONTINUITY
+schema_version: "1.0"
+status: CANONICAL_DATA_CONTRACT
+framework: v6.5.3-ABG
+protocol: atticus/protocols/CASEWORK_QSTACK_CONTINUITY_v1.0.md
+quantizer_source: atticus/source/ATTICUS_v6_5_0_ABG_FULL_STACK.md
+quantizer_section: ATTICUS-S17
+required_export_classes: [RUNTIME_ANCHOR, TASK_HANDOFF, CASE_CELL]
+conditional_export_classes: [PREFERENCE_CELL, MIGRATION_RECEIPT]
+records:
+  checkpoint:
+    required_fields: [checkpoint_id, sequence, parent_checkpoint_id, parent_digest, created_at, archive_id, study_id, case_ids, file_ids, study_status, case_statuses, file_statuses, active_focus, objective, scope, definition_of_done, completed_work, pending_work, decisions, blockers, unresolved_questions, next_actions, source_coverage, schema_versions, runtime_anchor_ref, task_handoff_ref, case_cell_ref, verification_state, persistence_state]
+    rule: checkpoint_does_not_close_seal_or_authorize_storage
+  runtime_anchor:
+    required_fields: [class, framework_version, protocol_version, schema_versions, repository_revision, amas_immutable_pin, required_bundles, dependency_refs, governance_constraints, source, created_at]
+    historical_not_runtime_selector: true
+  task_handoff:
+    required_fields: [class, checkpoint_id, objective, scope, active_focus, study_status, case_statuses, file_statuses, method, definition_of_done, decisions_with_rationale, completed_work, pending_work, findings_with_refs, uncertainties, artifacts, blockers, backlog, next_actions, verification_state, persistence_state]
+  case_cell:
+    required_fields: [class, checkpoint_id, study_id, case_ids, file_ids, source_refs, source_content_refs, narrative_refs, observation_ids, claim_ids, index_ref, domain_register_refs, derived_view_refs, corrections, coverage_ref, omissions]
+  source_coverage:
+    required_fields: [source_id, original_locator_if_permitted, portable_member_ref, content_kind, coverage, extract_boundaries, attribution, observed_at_or_range, precision, access_limits, omissions, reconstruction_critical, verification_status]
+    content_kind: [AUTHORIZED_ORIGINAL, AUTHORIZED_EXTRACT, REDACTED_DERIVATIVE, REFERENCE_ONLY, UNAVAILABLE]
+  dependency:
+    required_fields: [dependency_id, record_ref, version, sha256, location_kind, reconstruction_critical, verification_status]
+    location_kind: [EMBEDDED, SUPPLIED_WITH_HANDOFF, AUTHORIZED_EXTERNAL, MISSING]
+  preference_cell:
+    required_fields: [class, scope, preferences, authorization_basis, source, version, created_at]
+  migration_receipt:
+    required_fields: [class, from_version, to_version, parent_checkpoint, changes, retained_original_refs, validation_outcomes, unresolved_issues, created_at]
+  restoration_receipt:
+    required_fields: [package_id, checkpoint_id, checked_at, current_framework, historical_framework, hydration_mode, restored_scope, recovered_ids, status_preserved, source_coverage, missing_dependencies, verification_outcomes, recovery_status, limitations, next_action]
+layout:
+  checkpoint: CONTINUITY/Checkpoint.json
+  runtime_anchor: CONTINUITY/Runtime_Anchor.json
+  task_handoff: CONTINUITY/Task_Handoff.json
+  case_cell: CONTINUITY/Case_Cell.json
+  preference_cell: CONTINUITY/Preference_Cell.json
+  migration_receipt: CONTINUITY/Migration_Receipt.json
+  dependency_map: CONTINUITY/Dependencies.json
+  source_coverage: CONTINUITY/Source_Coverage.jsonl
+  source_context: EVIDENCE/Context/
+  restoration_receipt: VERIFICATION/Restoration_Receipt.json
+states:
+  recovery: [VERIFIED_SELF_CONTAINED, DEGRADED, HOLD, NOT_RUN]
+  persistence: [NOT_PERSISTED, LOCAL_ARTIFACT_VERIFIED, AUTHORIZED_ARCHIVE_VERIFIED, EXTERNAL_MEMORY_UNAVAILABLE, HOLD]
+  checkpoint_status: [OPEN, HOLD, COMPLETE_TO_AVAILABLE_EVIDENCE, SEALED, SUPERSEDED]
+constraints:
+  original_chat_required: false
+  account_memory_required: false
+  source_links_alone_sufficient: false
+  standalone_export_requires_verified_in_scope_dependencies: true
+  delta_only_export_requires_verified_parent: true
+  restore_read_only_C2: true
+  no_stale_head_overwrite: true
+  no_implicit_cross_case_merge: true
+  no_inference_or_authority_promotion: true
+  preserve_material_uncertainty: true
+  no_hidden_reasoning_export: true
+  no_credentials_or_unnecessary_personal_data: true
+  open_checkpoint_is_not_final_release: true
+  open_checkpoint_cloud_write_requires_explicit_scope_and_verified_destination: true
+notes:
+  - Normative record and field contract, not an implemented validator.
+  - Source coverage and artifact availability constrain recovery claims; authority must be revalidated.

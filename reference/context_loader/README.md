@@ -56,6 +56,8 @@ operator task
 
 The returned plan is a retrieval plan only.
 
+Casework routing recognizes explicit case-file/study phrases and bounded contextual short aliases. A provider may call `plan(task, active_casework=True)` only when the active context is grounded in authorized casework state; the default is `False`. This hint loads metadata only. The semantic activation contract in `context/casework-activation.yaml` governs broader paraphrases, negative/quoted examples, scope, target resolution and action authority at the provider layer. The deterministic router does not itself interpret arbitrary natural language, recover a case, or authorize a write.
+
 ```text
 route match != truth
 route match != authority

@@ -1,4 +1,4 @@
-schema_version: 0.1
+schema_version: 0.2
 status: WORKING
 
 always_load:
@@ -17,10 +17,55 @@ routes:
       - case append
       - case close
       - case verify
+      - case update
+      - case resume
+      - case reopen
+      - case checkpoint
+      - open case
+      - open a case
+      - start a case
+      - create a case
+      - append to the case
+      - update the case
+      - add to the case
+      - add an addendum
+      - continue the case
+      - resume the case
+      - reconstruct this case
+      - reopen case
+      - save the case
+      - quantize this case
+      - export casework
+      - finalize the case
+      - close case
+      - seal case
+      - seal study
+      - review the study
+      - update the study
+      - /case
       - promote to a case study
       - seal into memory cell
       - trafficking case
       - survivor testimony
+    contextual_match:
+      - append
+      - update
+      - continue
+      - resume
+      - save
+      - checkpoint
+      - add this
+      - make a handoff
+      - preserve context
+      - move this to a new chat
+      - review
+      - verify
+      - close
+      - finalize
+      - reopen
+      - /quantize
+      - /rehydrate
+    semantic_contract: context/casework-activation.yaml
     bundles:
       - CASEWORK
 
@@ -127,3 +172,5 @@ routing_rules:
   historical_context_requires_task_dependency: true
   ambiguous_task_behavior: CORE_ONLY_THEN_REASSESS
   bundle_match_is_not_authority: true
+  contextual_match_requires_grounded_active_casework: true
+  semantic_equivalence_requires_provider_intent_resolution: true

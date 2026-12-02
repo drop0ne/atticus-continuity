@@ -1,0 +1,121 @@
+schema_id: ATTICUS-CASEWORK-ARCHIVE
+schema_version: "1.2"
+status: CANONICAL_DATA_CONTRACT
+canonical_framework: v6.5.3-ABG
+protocol: atticus/protocols/CASEWORK_PROTOCOL_v1.2.md
+continuity_contract: schemas/casework-continuity-v1.0.yaml
+continuity_protocol: atticus/protocols/CASEWORK_QSTACK_CONTINUITY_v1.0.md
+semantics:
+  narrative_authority: source_fidelity_not_fact_or_action_authority
+  ledger: one_authorized_writable_append_only
+  derived_views: rebuildable_source_linked_non_authoritative
+  unknowns: explicit_not_imputed
+  timestamps: ISO-8601_with_timezone_when_known
+  id_policy: stable_opaque_unique_within_scope
+  file_paths: safe_relative_paths_no_traversal
+  archive_digest: detached_receipt_excludes_self_hash
+profiles:
+  standalone_case_file:
+    required: [manifest, index, case_file, sources, observations, claims, deltas, verification, handoff, qstack_checkpoint]
+  case_study:
+    inherits: standalone_case_file
+    required_additions: [study_spine, master_report, truth_matrix, research_tensor, relationship_graph]
+  coercion_control_continuity:
+    required_when_applicable: true
+    supplement: atticus/protocols/CASEWORK_PROTOCOL_v1.0.md
+    inherits: applicable_case_file_or_study
+    required_additions: [domain_event_register, all_eight_supplement_registers]
+states:
+  case: [OPEN, HOLD, COMPLETE_TO_AVAILABLE_EVIDENCE, SEALED, SUPERSEDED]
+  checks: [PASS, FAIL, BLOCKED, NOT_RUN, N/A]
+  epistemic: [DIRECT_RECORD_OF_STATEMENT, DIRECT_OBSERVATION, SURVIVOR_REPORTED_EVENT, INDEPENDENTLY_CORROBORATED_EVENT, THIRD_PARTY_ALLEGATION, INFERENCE, HYPOTHESIS, DISPUTED, UNKNOWN, NOT_REPORTED, N/A]
+  evidence_relation: [SUPPORTS, CONTRADICTS, QUALIFIES, UNRESOLVED]
+  storage: [LOCAL_ONLY, DECLINED, HOLD, EXTERNAL_MEMORY_UNAVAILABLE, VERIFIED_WRITE]
+records:
+  manifest:
+    required_fields: [archive_id, schema_version, framework_version, protocol_version, case_ids, file_ids, study_id, release_version, status, created_at, activity_window, scope, sensitivity, source_coverage, missing_items, supersedes, members]
+    member_fields: [path, media_type, bytes, sha256, sensitivity]
+  index:
+    required_fields: [record_id, record_type, case_id, version, path, related_ids, status]
+  case_file:
+    required_fields: [case_id, file_id, title, domain, classification, sensitivity, status, version, created_at, activity_window, scope, study_id, related_ids, source_ids, narrative_ref, observation_ids, claim_ids, addenda]
+  source:
+    required_fields: [source_id, source_type, attribution, locator, accessed_at, coverage, provenance, evidence_ref, sensitivity]
+  observation:
+    required_fields: [observation_id, file_id, source_id, locator, observed_at_or_range, time_precision, description, epistemic_status, corroboration, unresolved_question]
+  claim:
+    required_fields: [claim_id, file_id, statement, epistemic_status, evidence_links, counterevidence_links, alternatives, confidence_rationale, unresolved_question]
+  evidence_link:
+    required_fields: [observation_id, claim_id, relation, rationale]
+  domain_event_register:
+    required_fields: [event_id, stage, date_range, age_range, age_precision, reported_actor_role, category, factual_description, threat_or_act_status, resistance_or_escape_link, reported_impact, source_id, locator, epistemic_status, corroboration, unresolved_question]
+  qstack_checkpoint:
+    contract: schemas/casework-continuity-v1.0.yaml
+    required_classes: [RUNTIME_ANCHOR, TASK_HANDOFF, CASE_CELL]
+    conditional_classes: [PREFERENCE_CELL, MIGRATION_RECEIPT]
+  study_spine:
+    required_fields: [study_id, title, version, status, purpose, research_questions, scope, selection_criteria, case_file_ids, source_coverage, exclusions, limitations]
+  truth_matrix:
+    row_type: observation
+    primary_key: observation_id
+    foreign_keys: [file_id, source_id]
+  research_tensor:
+    required_fields: [tensor_id, schema_version, dimensions, dimension_keys, units, row_semantics, coverage, aggregation_rules, observation_ids, missingness_policy]
+    sparse: true
+    derived_only: true
+  relationship_graph:
+    node_fields: [node_id, node_type, record_ref, epistemic_status]
+    edge_fields: [edge_id, source_node_id, target_node_id, predicate, direction, date_range, precision, claim_ids, observation_ids, epistemic_status, uncertainty]
+    empty_graph_allowed_with_rationale: true
+  delta:
+    required_fields: [delta_id, created_at, prior_record_id, change_type, reason, evidence_ids, counterevidence_ids, impact, epistemic_status, confidence_rationale, next_verification]
+  verification:
+    required_fields: [check_id, checked_at, target_ref, outcome, evidence_ref, limitations]
+  handoff:
+    required_fields: [scope, authoritative_records, versions, reconstruction_order, source_map, access_limits, unresolved_questions, next_steps]
+layout:
+  manifest: MANIFEST.json
+  index: INDEX.json
+  readme: README.md
+  changelog: CHANGELOG.md
+  case_files: CASE_FILES/
+  study_spine: CASE_STUDY/Study_Spine.yaml
+  master_report: CASE_STUDY/Master_Report.md
+  originals: EVIDENCE/Originals/
+  sources: EVIDENCE/Source_Register.csv
+  claims: EVIDENCE/Claim_Register.jsonl
+  observations: DATA/Observation_Register.jsonl
+  domain_event_register: DATA/Event_Register.csv
+  truth_matrix: DATA/Truth_Matrix.csv
+  research_tensor: DATA/Research_Tensor.jsonl
+  relationship_graph: DATA/Relationship_Graph.json
+  schemas: SCHEMAS/
+  deltas: DELTAS/
+  artifacts: ARTIFACTS/
+  verification: VERIFICATION/
+  housekeeping: VERIFICATION/Housekeeping.md
+  handoff: CONTINUITY/Handoff.md
+  backlog: CONTINUITY/Backlog.md
+  qstack_checkpoint: CONTINUITY/Checkpoint.json
+  runtime_anchor: CONTINUITY/Runtime_Anchor.json
+  task_handoff: CONTINUITY/Task_Handoff.json
+  case_cell: CONTINUITY/Case_Cell.json
+  dependency_map: CONTINUITY/Dependencies.json
+  source_coverage: CONTINUITY/Source_Coverage.jsonl
+  portable_source_context: EVIDENCE/Context/
+  restoration_receipt: VERIFICATION/Restoration_Receipt.json
+packaging:
+  user_delivery_default: zip
+  amcs_sealed_interchange: tar.gz_under_pinned_AMCS_contract
+  forbid_recursive_parent_archives: true
+  require_actual_byte_hashes: true
+  preserve_open_state: true
+  standalone_requires_reconstruction_critical_dependencies: true
+  delta_requires_verified_parent: true
+  no_original_chat_dependency: true
+  required_receipt: detached_archive_digest_and_validation_outcomes
+  unsupported_artifacts: report_BLOCKED_or_NOT_RUN
+notes:
+  - Normative field/layout contract, not an implemented validator.
+  - Required field means present with supported value or explicit unknown/not_reported/N/A and rationale when applicable.
+  - Public repository holds only reusable contract; actual evidence and private locators stay protected.

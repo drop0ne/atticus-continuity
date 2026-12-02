@@ -4,7 +4,7 @@ This index makes the canonical ATTICUS framework addressable without treating a 
 
 ## Current canonical release
 
-- Canonical state record: `canonical/ATTICUS_v6.5.2-ABG_CANONICAL.md`
+- Canonical state record: `canonical/ATTICUS_v6.5.3-ABG_CANONICAL.md`
 - Canonical AMAS component binding: `canonical/AMAS_v2.0_CANONICAL_BINDING.md`
 - Stable source/module map: `source/ATTICUS_v6.5.0-ABG-source-map.yaml`
 - Full source migration ledger: `../migration/source-ledgers/ATTICUS-v6.5.0-ABG-source-discovery.md`
@@ -38,7 +38,7 @@ For framework-level work, load the relevant source map and task-specific materia
 
 For AMAS/AAB/AMCS implementation details, resolve the immutable external revision recorded by `canonical/AMAS_v2.0_CANONICAL_BINDING.md`; do not silently follow `amas-spec/main`.
 
-For historical questions, use historical lineage records separately; older versions must not be allowed to silently override v6.5.2-ABG.
+For historical questions, use historical lineage records separately; older versions must not be allowed to silently override v6.5.3-ABG.
 
 ## Verification boundary
 
@@ -55,12 +55,16 @@ The AMAS component binding is independently version-pinned and does not resolve 
 
 ## Canonical casework and portable storage (2026-12-02)
 
-- [Unified Casework Protocol v1.1](protocols/CASEWORK_PROTOCOL_v1.1.md) — canonical under v6.5.2-ABG.
-- [v6.5.2-ABG canonical state](canonical/ATTICUS_v6.5.2-ABG_CANONICAL.md) — explicitly designated 2026-12-02.
+- [Unified Casework Protocol v1.2](protocols/CASEWORK_PROTOCOL_v1.2.md) — canonical under v6.5.3-ABG.
+- [v6.5.3-ABG canonical state](canonical/ATTICUS_v6.5.3-ABG_CANONICAL.md) — explicitly designated 2026-12-02.
 - [Optional operator-scoped casework storage policy](protocols/CASEWORK_STORAGE_POLICY_v1.0.md).
-- [Current global memory recovery seed](../context/memory/ATTICUS_P1_GLOBAL_MEMORY_SEED_v6.5.2-ABG.md).
+- [Current global memory recovery seed](../context/memory/ATTICUS_P1_GLOBAL_MEMORY_SEED_v6.5.3-ABG.md).
 - The v6.5.0 full-stack source map and byte-verified Markdown remain inherited source lineage; they are not current canonical selectors.
-- [P1 memory recovery supplement](../context/memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.1.md).
+- [P1 memory recovery supplement](../context/memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.2.md).
 
 - [Inherited Coercion, Control and Continuity v1.0](protocols/CASEWORK_PROTOCOL_v1.0.md) — mandatory domain supplement; unchanged.
-- [Unified archive data contract](../schemas/casework-archive.yaml).
+- [Unified archive data contract](../schemas/casework-archive-v1.2.yaml).
+
+- [Q-Stack casework continuity v1.0](protocols/CASEWORK_QSTACK_CONTINUITY_v1.0.md).
+- [Continuity contract v1.0](../schemas/casework-continuity-v1.0.yaml) and [semantic activation contract](../context/casework-activation.yaml).
+- Previous unified protocol v1.1, archive contract v1.1 and canonical release v6.5.2-ABG remain historical and unchanged.

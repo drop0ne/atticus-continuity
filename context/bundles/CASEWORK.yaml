@@ -1,20 +1,31 @@
 id: CASEWORK
 status: ACTIVE
 purpose: >-
-  Retrieve the unified v6.5.2-ABG protocol for standalone case files,
+  Retrieve the unified v6.5.3-ABG protocol for standalone case files,
   indexed case studies and applicable coercion/control/continuity analysis.
 requires:
   - CORE
 records:
   casework_protocol:
-    - atticus/protocols/CASEWORK_PROTOCOL_v1.1.md
+    - atticus/protocols/CASEWORK_PROTOCOL_v1.2.md
+    - atticus/protocols/CASEWORK_QSTACK_CONTINUITY_v1.0.md
+    - schemas/casework-continuity-v1.0.yaml
+    - context/casework-activation.yaml
     - atticus/protocols/CASEWORK_PROTOCOL_v1.0.md
-    - schemas/casework-archive.yaml
+    - schemas/casework-archive-v1.2.yaml
     - atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md
   memory_supplement:
-    - context/memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.1.md
+    - context/memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.2.md
 rules:
   evidence_is_not_authority: true
   private_case_evidence_in_public_repository: false
   archive_write_requires_verified_authorized_destination: true
   missing_required_record_behavior: REPORT_AND_DEGRADE
+
+continuity_rules:
+  preserve_open_case_and_study_status: true
+  checkpoint_on_material_change: true
+  standalone_requires_verified_source_context: true
+  restore_C2_read_only: true
+  semantic_activation_requires_grounded_target: true
+  no_implicit_cloud_write: true

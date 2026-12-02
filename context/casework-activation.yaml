@@ -1,0 +1,56 @@
+schema_version: "1.0"
+status: CANONICAL_SEMANTIC_ROUTING_CONTRACT
+canonical_framework: v6.5.3-ABG
+bundle: CASEWORK
+protocol: atticus/protocols/CASEWORK_PROTOCOL_v1.2.md
+rules:
+  natural_language_equivalence: true
+  literal_aliases_non_exhaustive: true
+  normalize_case_spacing_punctuation: true
+  target_resolution: exact_id_or_unique_grounded_authorized_context_or_HOLD
+  no_mutation_from_route_match: true
+  read_only_for_discussion_examples_history_and_verification: true
+  respect_negation_and_conditional_intent: true
+  unrelated_generic_verbs_do_not_activate: true
+  short_commands_require_active_or_uniquely_identified_case: true
+  storage_requires_separate_verified_scope: true
+  open_is_not_finalize: true
+intents:
+  OPEN_FILE:
+    examples: ["open case file", "open a case file", "start a case file", "create a case file", "log this as a case", "case open", "/case open"]
+    effect: open_new_only_if_requested_and_no_existing_match_else_resolve_existing
+  OPEN_STUDY:
+    examples: ["open case study", "open a case study", "start a case study", "create a case study", "begin a study of this case"]
+    effect: open_or_resolve_study_keep_OPEN
+  APPEND_UPDATE:
+    examples: ["append to the case", "update the case", "add this to the case file", "record new evidence", "add an addendum", "revise the study", "/case append", "append", "update", "add this"]
+    effect: resolve_existing_target_append_versioned_delta_and_checkpoint
+  RESUME_REHYDRATE:
+    examples: ["resume the case", "continue the case study", "reconstruct this case", "load this case file", "pick up where we left off", "/rehydrate", "continue", "resume"]
+    effect: resolve_verified_snapshot_C2_read_only_until_authorized_update
+  CHECKPOINT_EXPORT:
+    examples: ["save the case", "preserve context", "quantize this case", "export casework", "make a handoff", "move this to a new chat", "/quantize", "checkpoint", "save"]
+    effect: preserve_current_status_prepare_verified_portable_snapshot_no_implicit_cloud_write
+  PROMOTE_STUDY:
+    examples: ["promote to a case study", "turn this conversation into a case study", "aggregate these case files"]
+    effect: link_existing_ids_within_authorized_scope_no_automatic_merge_or_inference
+  REVIEW_VERIFY:
+    examples: ["show the case", "case history", "check the evidence", "verify case file", "/case history", "/case verify", "review the study"]
+    effect: read_only_report_or_verification
+  CLOSE_FINALIZE:
+    examples: ["close case file", "close case study", "finalize the case", "complete the study", "/case close"]
+    effect: verify_definition_of_done_report_holds_then_authorized_status_change
+  REOPEN:
+    examples: ["reopen case", "reopen the study", "resume a closed case with new evidence"]
+    effect: preserve_ID_and_previous_release_append_new_version_if_authorized
+  SEAL:
+    examples: ["seal into memory cell", "seal case", "seal study"]
+    effect: apply_pinned_AMCS_contract_no_claim_of_seal_without_receipt
+  DISCUSS_ONLY:
+    examples: ["show me the case study protocol", "what does open case file mean", "do not open a case", "example of a case command"]
+    effect: no_case_creation_or_mutation
+fallback:
+  semantically_equivalent_request: classify_to_closest_supported_intent_with_scope_and_target_checks
+  ambiguous_intent_or_target: CORE_CASEWORK_read_only_reassess_HOLD_before_mutation
+  unrelated_request: ordinary_task_routing
+  unsupported_action: report_limitation_no_substitution

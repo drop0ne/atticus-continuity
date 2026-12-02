@@ -1,7 +1,7 @@
 id: ATTICUS_RUNTIME
 status: ACTIVE
 purpose: >-
-  Task-specific hydration bundle for current ATTICUS v6.5.2-ABG runtime,
+  Task-specific hydration bundle for current ATTICUS v6.5.3-ABG runtime,
   module architecture, activation behavior, and implementation-facing governance.
 
 requires:
@@ -9,11 +9,14 @@ requires:
 
 records:
   canonical_runtime:
-    - atticus/canonical/ATTICUS_v6.5.2-ABG_CANONICAL.md
+    - atticus/canonical/ATTICUS_v6.5.3-ABG_CANONICAL.md
     - atticus/canonical/AMAS_v2.0_CANONICAL_BINDING.md
-    - atticus/protocols/CASEWORK_PROTOCOL_v1.1.md
+    - atticus/protocols/CASEWORK_PROTOCOL_v1.2.md
+    - atticus/protocols/CASEWORK_QSTACK_CONTINUITY_v1.0.md
+    - schemas/casework-continuity-v1.0.yaml
+    - context/casework-activation.yaml
     - atticus/protocols/CASEWORK_PROTOCOL_v1.0.md
-    - schemas/casework-archive.yaml
+    - schemas/casework-archive-v1.2.yaml
     - atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md
   source_structure:
     - atticus/source/ATTICUS_v6.5.0-ABG-source-map.yaml

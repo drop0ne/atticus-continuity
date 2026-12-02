@@ -2,7 +2,7 @@
 
 **Public, version-controlled continuity and research repository for ATTICUS/PAC.**
 
-**Current canonical release: [ATTICUS v6.5.2-ABG](atticus/canonical/ATTICUS_v6.5.2-ABG_CANONICAL.md)** — explicitly designated 2026-12-02. Start with [PORTABLE_BOOTSTRAP.md](PORTABLE_BOOTSTRAP.md) and [manifest.yaml](manifest.yaml); do not hydrate a superseded release by default. [Unified Casework Protocol v1.1](atticus/protocols/CASEWORK_PROTOCOL_v1.1.md) and [inherited coercion supplement v1.0](atticus/protocols/CASEWORK_PROTOCOL_v1.0.md) and [optional private storage policy](atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md) are canonical procedural additions. No operator-private data or case evidence belongs in this public repository.
+**Current canonical release: [ATTICUS v6.5.3-ABG](atticus/canonical/ATTICUS_v6.5.3-ABG_CANONICAL.md)** — explicitly designated 2026-12-02. Start with [PORTABLE_BOOTSTRAP.md](PORTABLE_BOOTSTRAP.md) and [manifest.yaml](manifest.yaml); do not hydrate a superseded release by default. [Unified Casework Protocol v1.2](atticus/protocols/CASEWORK_PROTOCOL_v1.2.md) and [inherited coercion supplement v1.0](atticus/protocols/CASEWORK_PROTOCOL_v1.0.md) and [optional private storage policy](atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md) are canonical procedural additions. No operator-private data or case evidence belongs in this public repository.
 
 ## Purpose
 
@@ -97,3 +97,5 @@ A future model or collaborator should be able to reconstruct the project from re
 Do not place credentials, private keys, access tokens, precise personal security information, or unnecessary sensitive information about private individuals in this repository. Unknown or foreign autonomous systems must never receive repository credentials or automatic write/execution authority.
 
 See `CHARTER.md`, `SECURITY.md`, and `PROVENANCE.md` for controlling rules.
+
+Current casework continuity: [Q-Stack casework binding](atticus/protocols/CASEWORK_QSTACK_CONTINUITY_v1.0.md) and [flexible activation](context/casework-activation.yaml). Open cases and studies retain their IDs and status across verified portable checkpoints. Original-chat access is not a prerequisite for reconstructing the scope of a verified standalone package.

@@ -12,6 +12,7 @@ keyword matches, or repository presence as an authority grant.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 from typing import Any, Iterable, Mapping, Sequence
 
 
@@ -74,7 +75,8 @@ class PortableContextLoader:
     def __init__(self, repository: MappingRepository) -> None:
         self.repository = repository
 
-    def plan(self, task: str) -> HydrationPlan:
+    def plan(self, task: str, *, active_casework: bool = False) -> HydrationPlan:
+        """Plan hydration; the optional grounded context hint never grants authority."""
         manifest = self.repository.context_manifest
         router = self.repository.task_router
         diagnostics: list[Diagnostic] = []
@@ -90,9 +92,28 @@ class PortableContextLoader:
 
         matched: list[str] = []
         normalized = task.casefold()
+        # Contextual aliases are bounded whole requests, not global substrings.
+        # The caller must establish active casework context from authorized state.
+        # A match only loads metadata; it cannot select a target or authorize writes.
+        def contextual_form(value: str) -> str:
+            words = " ".join(re.findall(r"\w+", value.casefold()))
+            words = re.sub(r"^please\s+", "", words)
+            return re.sub(r"\s+please$", "", words)
+
+        followup = contextual_form(task)
         for route_name, route in router.get("routes", {}).items():
             terms = route.get("match", ())
-            if any(str(term).casefold() in normalized for term in terms):
+            explicit_match = any(str(term).casefold() in normalized for term in terms)
+            contextual_match = (
+                route_name == "casework"
+                and active_casework is True
+                and bool(followup)
+                and any(
+                    contextual_form(str(term)) == followup
+                    for term in route.get("contextual_match", ())
+                )
+            )
+            if explicit_match or contextual_match:
                 for bundle_id in route.get("bundles", ()):
                     if bundle_id not in matched:
                         matched.append(bundle_id)

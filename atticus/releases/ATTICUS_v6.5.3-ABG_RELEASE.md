@@ -1,0 +1,3 @@
+# ATTICUS v6.5.3-ABG — Q-Stack Casework Continuity
+
+Status: CANONICAL; operator-authorized 2026-12-02. Supersedes v6.5.2-ABG. Compatible procedural patch: Unified Casework v1.2, Q-Stack continuity and flexible semantic activation, preserved open cases/studies and independent scoped reconstruction from verified portable artifacts. No change to inherited Q-Stack classes, W-Stack/W7/ABG/Behavior Kernel, AMAS pin, coercion supplement or storage policy. See ../canonical/ATTICUS_v6.5.3-ABG_CANONICAL.md and ../protocols/CASEWORK_PROTOCOL_v1.2.md. No claim of executable Quantizer, guaranteed persistence or live provider conformance.

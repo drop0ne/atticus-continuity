@@ -8,6 +8,7 @@ from .loader import CheckpointValidator, MappingRepository, PortableContextLoade
 CONTEXT_MANIFEST = {
     "bundles": {
         "CORE": {"file": "bundles/CORE.yaml", "status": "ACTIVE"},
+        "CASEWORK": {"file": "bundles/CASEWORK.yaml", "status": "ACTIVE"},
         "ATTICUS_RUNTIME": {"file": "bundles/ATTICUS_RUNTIME.yaml", "status": "ACTIVE"},
         "PAC_GOVERNANCE": {"file": "bundles/PAC_GOVERNANCE.yaml", "status": "ACTIVE"},
         "PLANNED": {"status": "PLANNED"},
@@ -18,6 +19,11 @@ CONTEXT_MANIFEST = {
 TASK_ROUTER = {
     "always_load": ["CORE"],
     "routes": {
+        "casework": {
+            "match": ["case file", "case study", "open case", "open a case", "casework"],
+            "contextual_match": ["append", "update", "continue", "resume", "save", "add this", "make a handoff", "/rehydrate"],
+            "bundles": ["CASEWORK"],
+        },
         "atticus": {"match": ["atticus", "runtime"], "bundles": ["ATTICUS_RUNTIME"]},
         "pac": {"match": ["pac", "governance"], "bundles": ["PAC_GOVERNANCE"]},
         "planned": {"match": ["future-only"], "bundles": ["PLANNED"]},
@@ -34,6 +40,12 @@ BUNDLES = {
         "status": "ACTIVE",
         "required": ["README.md", "manifest.yaml"],
         "conditional": {"checkpoint": {"selector": "context/LATEST.md"}},
+    },
+    "CASEWORK": {
+        "id": "CASEWORK",
+        "status": "ACTIVE",
+        "requires": ["CORE"],
+        "records": {"casework": ["atticus/protocols/CASEWORK_PROTOCOL_v1.2.md", "context/casework-activation.yaml"]},
     },
     "ATTICUS_RUNTIME": {
         "id": "ATTICUS_RUNTIME",
@@ -98,6 +110,27 @@ class PortableContextLoaderTests(unittest.TestCase):
         plan = PortableContextLoader(repo()).plan("ATTICUS PAC governance runtime")
         self.assertEqual(plan.bundles, ("CORE", "ATTICUS_RUNTIME", "PAC_GOVERNANCE"))
         self.assertEqual(plan.records.count("README.md"), 1)
+
+    def test_explicit_casework_routes_file_and_study(self) -> None:
+        loader = PortableContextLoader(repo())
+        for task in ("open case file", "Open a case study", "update the case file", "review the case study"):
+            with self.subTest(task=task):
+                plan = loader.plan(task)
+                self.assertEqual(plan.bundles, ("CORE", "CASEWORK"))
+                self.assertIn("context/casework-activation.yaml", plan.records)
+
+    def test_contextual_followups_require_grounded_hint(self) -> None:
+        loader = PortableContextLoader(repo())
+        for task in ("Append", "Please update.", "continue", "Resume!", "save please", "add this", "make a handoff", "/rehydrate"):
+            with self.subTest(task=task):
+                self.assertEqual(loader.plan(task).bundles, ("CORE",))
+                self.assertEqual(loader.plan(task, active_casework=True).bundles, ("CORE", "CASEWORK"))
+
+    def test_unrelated_or_negated_generic_followups_do_not_match(self) -> None:
+        loader = PortableContextLoader(repo())
+        for task in ("update my software", "append this to a shopping list", "do not update", "save the recipe"):
+            with self.subTest(task=task):
+                self.assertEqual(loader.plan(task, active_casework=True).bundles, ("CORE",))
 
     def test_planned_bundle_is_not_hydrated(self) -> None:
         plan = PortableContextLoader(repo()).plan("future-only feature")

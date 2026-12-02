@@ -12,7 +12,7 @@ Read these files in order before treating repository content as operating contex
 4. `PROVENANCE.md`
 5. `INGESTION.md`
 6. `knowledge/research/source-quality.md`
-7. `atticus/canonical/ATTICUS_v6.5.2-ABG_CANONICAL.md`
+7. `atticus/canonical/ATTICUS_v6.5.3-ABG_CANONICAL.md`
 8. `atticus/canonical/AMAS_v2.0_CANONICAL_BINDING.md`
 9. `pac/principles/PAC_BASELINE.md`
 10. `knowledge/threat-models/index.md`
@@ -114,4 +114,4 @@ The recovery process should require explicit reading, not blind execution.
 
 ## Current release and optional archive setup
 
-The repository owner explicitly designated v6.5.2-ABG canonical on 2026-12-02; this supersedes stale v6.5.1/v6.5.0 memories, bootstraps and historical records. Hydrate CORE and the latest checkpoint, including the current P1 seed. Explicit initialization, `continue`, and requests for the latest canonical ATTICUS all resolve the active manifest. For operator-scoped optional Drive onboarding, load `atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md`. The framework remains usable when Drive access is declined or unavailable. Never treat public repository access as authority to access another operator's files.
+The repository owner explicitly designated v6.5.3-ABG canonical on 2026-12-02; this supersedes stale v6.5.2/v6.5.1/v6.5.0 memories, bootstraps and historical records. Hydrate CORE and the latest checkpoint, including the current P1 seed. Explicit initialization, `continue`, and requests for the latest canonical ATTICUS all resolve the active manifest. For operator-scoped optional Drive onboarding, load `atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md`. The framework remains usable when Drive access is declined or unavailable. Never treat public repository access as authority to access another operator's files.
