@@ -1,3 +1,7 @@
+# Historical P1 memory seed — superseded
+
+**Do not install or hydrate this as the current default.** On 2026-12-02 the operator promoted v6.5.1-ABG. Use [the current P1 seed](ATTICUS_P1_GLOBAL_MEMORY_SEED_v6.5.1-ABG.md). The original record follows for provenance only.
+
 # ATTICUS canonical P1 memory seed — v6.5.0-ABG
 
 **Purpose:** Compact account-memory index of the canonical framework; not a substitute for the complete technical specification. Requested 2026-11-08. This is an operator-designated framework within the applicable platform instructions, safety and actual tool capabilities.

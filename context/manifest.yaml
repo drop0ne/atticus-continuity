@@ -58,11 +58,15 @@ provider_adapters:
 source_migration_inventory: ../migration/SOURCE_INVENTORY.md
 atticus_full_stack_source: ../atticus/source/ATTICUS_v6_5_0_ABG_FULL_STACK.md
 atticus_p1_platform_memory_seed:
-  file: memory/ATTICUS_P1_GLOBAL_MEMORY_SEED_v6.5.0-ABG.md
+  file: memory/ATTICUS_P1_GLOBAL_MEMORY_SEED_v6.5.1-ABG.md
   status: RECOVERY_REFERENCE_NOT_PROOF_OF_PLATFORM_MEMORY_INSTALL
 atticus_p1_casework_supplement:
   file: memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.0.md
-  status: OPERATOR_AUTHORIZED_RECOVERY_REFERENCE_NOT_PROOF_OF_PLATFORM_MEMORY_INSTALL
+  status: CANONICAL_RECOVERY_REFERENCE_NOT_PROOF_OF_PLATFORM_MEMORY_INSTALL
+casework_storage_policy:
+  file: ../atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md
+  status: CANONICAL_OPTIONAL_OPERATOR_OPT_IN
+  cloud_access_required: false
 public_agent_artifact_policy: ../knowledge/assimilation/PUBLIC_AGENT_ARTIFACT_POLICY.md
 master_plan: ../MASTER_PLAN.md
 roadmap: ../ROADMAP.md

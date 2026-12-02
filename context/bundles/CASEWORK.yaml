@@ -1,13 +1,14 @@
 id: CASEWORK
 status: ACTIVE
 purpose: >-
-  Retrieve the operator-authorized casework protocol for applicable
+  Retrieve the canonical v6.5.1-ABG casework protocol for applicable
   case studies and case files, including abuse and exploitation analysis.
 requires:
   - CORE
 records:
   casework_protocol:
     - atticus/protocols/CASEWORK_PROTOCOL_v1.0.md
+    - atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md
   memory_supplement:
     - context/memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.0.md
 rules:

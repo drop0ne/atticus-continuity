@@ -1,6 +1,6 @@
 # ATTICUS v6.5.0-ABG — Canonical State
 
-**Status:** CANONICAL  
+**Status:** SUPERSEDED — historical baseline  
 **Canonical designation:** ATTICUS v6.5.0-ABG  
 **Supersedes:** ATTICUS v6.4.2-CMHM  
 **Repository role:** controlling continuity record for the current ATTICUS baseline.
@@ -97,3 +97,6 @@ Any future canonical change should include:
 6. immutable external source revision when external specifications are bound;
 7. verification evidence where applicable;
 8. superseded state retained for audit.
+
+
+**Historical status notice (2026-12-02):** The controlling state is now [ATTICUS v6.5.1-ABG](ATTICUS_v6.5.1-ABG_CANONICAL.md). The following original baseline record is preserved for lineage, not active version selection. Its inherited runtime defaults remain applicable only through the newer canonical record.

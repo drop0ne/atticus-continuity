@@ -1,3 +1,7 @@
+# ATTICUS v6.5.1-ABG — release candidate record (historical)
+
+**PROMOTED 2026-12-02** by explicit operator designation. Current state: [canonical v6.5.1-ABG](../canonical/ATTICUS_v6.5.1-ABG_CANONICAL.md). Original candidate text below is preserved for audit and is not a current default.
+
 # ATTICUS v6.5.1-ABG — Casework Protocol Integration
 
 **Status:** RELEASE_CANDIDATE — explicit canonical designation pending  

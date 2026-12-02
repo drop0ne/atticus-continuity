@@ -4,7 +4,7 @@ This index makes the canonical ATTICUS framework addressable without treating a 
 
 ## Current canonical release
 
-- Canonical state record: `canonical/ATTICUS_v6.5.0-ABG_CANONICAL.md`
+- Canonical state record: `canonical/ATTICUS_v6.5.1-ABG_CANONICAL.md`
 - Canonical AMAS component binding: `canonical/AMAS_v2.0_CANONICAL_BINDING.md`
 - Stable source/module map: `source/ATTICUS_v6.5.0-ABG-source-map.yaml`
 - Full source migration ledger: `../migration/source-ledgers/ATTICUS-v6.5.0-ABG-source-discovery.md`
@@ -38,7 +38,7 @@ For framework-level work, load the relevant source map and task-specific materia
 
 For AMAS/AAB/AMCS implementation details, resolve the immutable external revision recorded by `canonical/AMAS_v2.0_CANONICAL_BINDING.md`; do not silently follow `amas-spec/main`.
 
-For historical questions, use historical lineage records separately; older versions must not be allowed to silently override v6.5.0-ABG.
+For historical questions, use historical lineage records separately; older versions must not be allowed to silently override v6.5.1-ABG.
 
 ## Verification boundary
 
@@ -53,8 +53,11 @@ Do not mark ATTICUS source migration complete until:
 
 The AMAS component binding is independently version-pinned and does not resolve the outstanding full ATTICUS source-migration verification boundary.
 
-## Operator-authorized casework supplement (2026-12-02)
+## Canonical casework and portable storage (2026-12-02)
 
-- [Casework Protocol v1.0](protocols/CASEWORK_PROTOCOL_v1.0.md) — applies under the current v6.5.0-ABG baseline.
-- [v6.5.1-ABG release candidate](releases/ATTICUS_v6.5.1-ABG_RELEASE_CANDIDATE.md) — pending explicit canonical designation.
+- [Casework Protocol v1.0](protocols/CASEWORK_PROTOCOL_v1.0.md) — canonical under v6.5.1-ABG.
+- [v6.5.1-ABG canonical state](canonical/ATTICUS_v6.5.1-ABG_CANONICAL.md) — explicitly designated 2026-12-02.
+- [Optional operator-scoped casework storage policy](protocols/CASEWORK_STORAGE_POLICY_v1.0.md).
+- [Current global memory recovery seed](../context/memory/ATTICUS_P1_GLOBAL_MEMORY_SEED_v6.5.1-ABG.md).
+- The v6.5.0 full-stack source map and byte-verified Markdown remain inherited source lineage; they are not current canonical selectors.
 - [P1 memory recovery supplement](../context/memory/ATTICUS_P1_CASEWORK_SUPPLEMENT_v1.0.md).

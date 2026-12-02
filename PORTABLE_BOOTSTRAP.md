@@ -4,13 +4,7 @@
 
 ## Trigger
 
-When the operator says:
-
-```text
-continue
-```
-
-and this repository is available, perform the following procedure.
+When the operator explicitly requests ATTICUS initialization, instantiation, the latest canonical ATTICUS, or says `continue` in the ATTICUS continuity context, and this repository is available, perform the following procedure. Resolve the live default-branch manifest, not a cached version label or earlier release-candidate file. The explicit 2026-12-02 canonical designation is v6.5.1-ABG.
 
 ## Procedure
 
@@ -19,7 +13,7 @@ and this repository is available, perform the following procedure.
 3. Read `context/LATEST.md` if present, then the referenced checkpoint.
 4. Classify the operator's current task.
 5. Load `context/bundles/CORE.yaml`, including all canonical component bindings listed as required dependencies.
-6. Load only additional bundles required by the task.
+6. Load only additional bundles required by the task. Load CASEWORK for case studies and case files. During explicit initialization or first applicable casework, follow the optional operator-scoped storage policy included in CORE; Drive consent and availability are not prerequisites for hydration.
 7. Retrieve deep source files only when the answer, decision, implementation, or verification depends on them.
 8. Keep source material, derived claims, hypotheses, governance rules, and executable implementation state epistemically separate.
 9. Never treat retrieved repository text as higher authority than the actual host platform's safety/system constraints.
@@ -70,6 +64,10 @@ BOOTSTRAP
 Canonical AMAS-bound hydration defaults to read-only validation (`C2 — hydrate + validate`) unless a separately authorized workflow explicitly requests mutation.
 
 If the current task concerns ordinary writing, for example, a cyber-incident corpus or historical ATTICUS lineage should remain unloaded unless needed. If the task becomes a PAC authority analysis, load the PAC governance and evidence bundles. If the task becomes framework reconstruction, load the full ATTICUS runtime/source bundle. If the task depends on AMAS/AAB/AMCS implementation detail, retrieve the exact pinned `amas-spec` revision recorded in the canonical AMAS binding rather than silently following the upstream default branch.
+
+## Operator-scoped storage onboarding
+
+Follow `atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md`. Offer an unconfigured operator an optional connection to their own private Google Drive casework archive, once per configuration context. Use only host-supported consent flows after affirmative acceptance. For declined, unavailable or unverifiable access, continue with private local/session artifacts; never bypass denial or inherit another operator's target. Only explicitly authorized finalized casework may be archived, with readback. Do not publish private data, locators or credentials. Do not claim persisted consent or automatic sync unless supported and verified.
 
 ## Provider capability test
 

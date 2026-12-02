@@ -18,7 +18,7 @@ bootstrap:
     - PROVENANCE.md
     - INGESTION.md
     - knowledge/research/source-quality.md
-    - atticus/canonical/ATTICUS_v6.5.0-ABG_CANONICAL.md
+    - atticus/canonical/ATTICUS_v6.5.1-ABG_CANONICAL.md
     - atticus/canonical/AMAS_v2.0_CANONICAL_BINDING.md
     - pac/principles/PAC_BASELINE.md
     - knowledge/threat-models/index.md
@@ -31,8 +31,10 @@ bootstrap:
 
 canonical:
   atticus:
-    version: v6.5.0-ABG
-    file: atticus/canonical/ATTICUS_v6.5.0-ABG_CANONICAL.md
+    version: v6.5.1-ABG
+    file: atticus/canonical/ATTICUS_v6.5.1-ABG_CANONICAL.md
+    designation_date: 2026-12-02
+    inherited_full_stack_release: v6.5.0-ABG
     full_stack_source: atticus/source/ATTICUS_v6_5_0_ABG_FULL_STACK.md
     full_stack_source_sha256: 5c8dff836d50cb372c6dcb450727ad9fad0e6b7d2704902d3c0ee2652e4055ad
     full_stack_source_status: MARKDOWN_BYTE_VERIFIED_ZIP_DOCX_PENDING
@@ -54,13 +56,13 @@ canonical:
 processes:
   casework:
     file: atticus/protocols/CASEWORK_PROTOCOL_v1.0.md
-    status: OPERATOR_AUTHORIZED_SUPPLEMENT
+    status: CANONICAL_PROTOCOL
     version: v1.0
-    compatible_canonical_baseline: v6.5.0-ABG
+    canonical_baseline: v6.5.1-ABG
     public_repository_case_evidence: false
-    proposed_release: v6.5.1-ABG
-    proposed_release_record: atticus/releases/ATTICUS_v6.5.1-ABG_RELEASE_CANDIDATE.md
-    proposed_release_status: PENDING_EXPLICIT_CANONICAL_DESIGNATION
+    storage_policy: atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md
+    storage_default: OPTIONAL_OPERATOR_OPT_IN
+    cloud_access_required_for_hydration: false
   ingestion:
     file: INGESTION.md
     model: epistemic_firewall

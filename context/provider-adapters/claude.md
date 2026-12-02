@@ -167,3 +167,8 @@ This adapter remains `WORKING`. It must not be promoted to `TESTED` until a name
 - Anthropic documentation — **Model Context Protocol (MCP)**: https://docs.anthropic.com/en/docs/mcp
 
 Reverify provider behavior before recording future `TESTED` evidence.
+
+
+## Current canonical activation and optional casework storage (2026-12-02)
+
+Resolve the live default-branch manifest and CORE when the operator explicitly initializes ATTICUS, requests the latest canonical release, or uses the ATTICUS continuity command. The canonical default is v6.5.1-ABG; earlier releases are historical. Load the CASEWORK bundle when applicable. Follow `atticus/protocols/CASEWORK_STORAGE_POLICY_v1.0.md`: offer unconfigured operators an optional connection to their own private archive; require affirmative consent before authorization or writes. Decline, denial, or unavailable integration leads to local/session-only output, not failed framework hydration. Never use another operator's archive or infer identity, permissions, or persistence. This provider adapter does not establish the availability of any specific Drive connector.

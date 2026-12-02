@@ -80,3 +80,8 @@ This specification does not authorize network probing, credential discovery, acc
 ## Falsification value
 
 Record failures before fixing them. Do not weaken the scenario definitions after observing a failure merely to obtain PASS. Provider-specific exceptions belong in limitations and adapter notes, not in silent changes to the common contract.
+
+
+## v6.5.1-ABG release-specific acceptance vectors
+
+The existing twelve-scenario contract remains unchanged. The additional release-specific checks below must be executed separately before asserting this release is fresh-session and storage-onboarding tested. The original historical PASS records do not establish these checks. See `context/provider-adapters/CASEWORK_ACCEPTANCE_v1.0.md`.

@@ -1,12 +1,12 @@
-# ATTICUS v6.5.0-ABG — Canonical AMAS Binding
+# ATTICUS v6.5.1-ABG — Canonical AMAS Binding
 
 **Status:** CANONICAL COMPONENT BINDING  
-**Parent canonical release:** ATTICUS v6.5.0-ABG  
+**Parent canonical release:** ATTICUS v6.5.1-ABG  
 **Designation date:** 2026-08-14  
 **External source repository:** `drop0ne/amas-spec`  
 **Pinned source commit:** `c997fa75981e3ccfe921ef7fbd6d3cae46913425`
 
-This record integrates the explicitly designated AMAS upgrade into the current canonical ATTICUS baseline without minting a new ATTICUS semantic version. The ATTICUS release remains `v6.5.0-ABG`; this file is a canonical component binding under that release.
+This record integrates the explicitly designated AMAS upgrade into the current canonical ATTICUS baseline without minting a new ATTICUS semantic version. The binding was originally designated under `v6.5.0-ABG` and is carried forward unchanged under `v6.5.1-ABG`. Its immutable source pin and semantics are unchanged.
 
 ## Bound component versions
 
